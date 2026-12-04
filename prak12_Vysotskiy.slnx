@@ -3,5 +3,5 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="prak12_Vysotskiy/prak12_Vysotskiy.vcxproj" />
+  <Project Path="prak12_Vysotskiy/prak12_Vysotskiy.vcxproj" Id="de729786-895d-4275-ad44-669cffb8b7e7" />
 </Solution>

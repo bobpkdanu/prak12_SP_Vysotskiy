@@ -122,13 +122,11 @@ void CreateMyProcess(string command, string name)
 
         cout << "Запущен" << endl;
         cout << "ID процесса: " << pi.dwProcessId << endl;
-
     }
     else
     {
         cout << "Ошибка создания, код: " << GetLastError() << endl;;
     }
-
 
 }
 
@@ -186,20 +184,6 @@ void FinishProcess()
     if (number < 1 || number > processCount)
     {
         cout << "Невернйы номер" << endl;
-        return;
-    }
-
-    DWORD exitCode;
-
-    if (!GetExitCodeProcess(processes[number - 1].info.hProcess, &exitCode))
-    {
-        cout << "Ошибка получения состояния" << endl;
-        return;
-    }
-
-    if (exitCode != STILL_ACTIVE)
-    {
-        cout << "Процесс уже завершён" << endl;
         return;
     }
 
@@ -265,11 +249,11 @@ int main(int argc, char* argv[])
             cin.ignore();
             getline(cin, arguments);
 
-            string cmnd = "cmd.exe /k ping " + arguments;
+            string cmnd = "ping.exe";
 
             /*arguments = "-n 4 youtube.com";*/
 
-            CreateMyProcess(cmnd, "ping.exe");
+            CreateMyProcess("ping.exe " + arguments, "ping.exe");
             break;
         }
 
